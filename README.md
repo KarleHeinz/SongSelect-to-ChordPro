@@ -1,27 +1,27 @@
 # SongSelect2ChordPro
 
-Wandelt Liedblätter aus [CCLI SongSelect](https://songselect.ccli.com) in saubere **ChordPro-Dateien** (`.cho`) um, mit Akkorden genau über der richtigen Silbe. Gedacht für Apps wie SongbookPro, OnSong, ChordPro-Editoren und ähnliche.
+Converts lead sheets from [CCLI SongSelect](https://songselect.ccli.com) into clean **ChordPro files** (`.cho`), with chords positioned above the correct syllable. Designed for apps such as SongbookPro, OnSong, ChordPro editors, and similar tools.
 
-Mit einer modernen Oberfläche (Hell/Dunkel), Live-Vorschau und „Speichern unter …". Auch als Kommandozeilen-Skript nutzbar und als einzelne `.exe` baubar.
+It also features a modern interface (light/dark mode), live preview, and **Save As**. It can be used as a command-line script or built as a standalone `.exe`.
 
-## Funktionen
+## Features
 
-- **Exakte Umwandlung:** Akkorde, Abschnitte (Verse, Chorus, Bridge, beliebige eigene Namen), Akkordzeilen (`| C#m B/D# | E |`) und Hinweise wie `(To Ch. 1a)` oder `(x2)`.
-- **Universell:** Keine Wortlisten, nichts liedspezifisch festverdrahtet. Der HTML-Modus liest nur die Struktur der Seite.
-- **Metadaten:** Titel, Tonart, Tempo, Taktart sowie `{copyright}` und `{ccli}`, wenn sie im kopierten Chart stehen.
-- **Auto-Import:** Lied im Browser kopieren, es erscheint automatisch in der App.
-- **Text-Modus:** Für Text, bei dem die Akkorde am Wort kleben (`Ecome`), z. B. aus Word. Unsichere Stellen werden gemeldet und lassen sich von Hand festlegen.
-- **Vorschau mit Farben:** Akkorde und Direktiven sind hervorgehoben.
+- **Accurate conversion:** Chords, sections (verse, chorus, bridge, and custom names), chord lines (`| C#m B/D# | E |`), and annotations such as `(To Ch. 1a)` or `(x2)`.
+- **Universal:** No word lists and no song-specific hardcoding. HTML mode reads only the structure of the page.
+- **Metadata:** Title, key, tempo, time signature, and `{copyright}` and `{ccli}` metadata when present in the copied chart.
+- **Automatic import:** Copy a song in the browser, and it automatically appears in the app.
+- **Text mode:** Designed for text in which the chords are attached to words (`Ecome`), such as text copied from Word. Ambiguous matches are reported and can be resolved manually.
+- **Color-coded preview:** Chords and directives are highlighted.
 
-## Voraussetzungen
+## Requirements
 
-- Python 3.9 oder neuer (Windows, macOS oder Linux mit Tkinter)
-- Ein eigenes SongSelect-Konto mit Zugriff auf die Charts
+- Python 3.9 or newer (Windows, macOS, or Linux with Tkinter)
+- A personal SongSelect account with access to the charts
 
 ## Installation
 
 ```bash
-git clone https://github.com/<dein-name>/SongSelect2ChordPro.git
+git clone https://github.com/<your-name>/SongSelect2ChordPro.git
 cd SongSelect2ChordPro
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
@@ -30,71 +30,71 @@ python -m pip install -r requirements.txt
 python songselect_gui.py
 ```
 
-> Immer `python -m pip …` benutzen. So landet das Paket garantiert in der aktiven Umgebung.
+> Always use `python -m pip …`. This ensures that the package is installed in the active environment.
 
-## Benutzung
+## Usage
 
-### 1. Lied aus dem Browser holen
+### 1. Get the song from the browser
 
-Das Tool meldet sich **nicht** bei SongSelect an und speichert keine Zugangsdaten. Du bleibst in deinem eigenen, eingeloggten Browser und kopierst nur das Lied, das du gerade offen hast. Dafür gibt es zwei Wege:
+The tool does not log in to SongSelect or store any credentials. You remain logged in to your own browser and copy only the song you currently have open. There are two ways to do this:
 
-**Lesezeichen (empfohlen)**
-1. In der App auf **„Lesezeichen-Code"** klicken.
-2. Im Browser ein neues Lesezeichen anlegen und den Code als URL einfügen.
-3. Auf einer Liedseite das Lesezeichen anklicken. Der Chart liegt dann in der Zwischenablage.
+**Bookmark (recommended)**
+1. In the app, click **“Bookmarklet code.”**
+2. Create a new bookmark in your browser and paste the code into the URL field.
+3. Open a song page and click the bookmark. The chart is copied to your clipboard.
 
-**Browser-Konsole**
-1. In der App auf **„Browser-Befehl kopieren"** klicken.
-2. Auf der Liedseite `F12` drücken, den Tab **Konsole** öffnen, einfügen, Enter.
+**Browser console**
+1. In the app, click **“Copy browser command.”**
+2. On the song page, press `F12`, open the **Console** tab, paste the command, and press Enter.
 
-### 2. Umwandeln und speichern
+### 2. Convert and save
 
-- **Auto-Import** einschalten, dann erscheint das kopierte Lied sofort in der App.
-- Alternativ **„Aus Zwischenablage"** oder **„Datei wählen"**.
-- Titel und Tonart werden, wenn möglich, automatisch erkannt. Du kannst sie überschreiben.
-- Mit **„Speichern unter …"** als `.cho` ablegen.
+- Enable **Automatic Import**, and the copied song will appear in the app immediately.
+- Alternatively, use **“From Clipboard”** or **“Choose File.”**
+- The title and key are detected automatically when possible. You can overwrite them.
+- Use **“Save As…”** to save the result as a `.cho` file.
 
-### Kommandozeile
+### Command line
 
 ```bash
-python songselect2chordpro.py song.html -o song.cho --title "Titel" --key E
+python songselect2chordpro.py song.html -o song.cho --title "Title" --key E
 ```
 
-| Option | Bedeutung |
+| Option | Description |
 |---|---|
-| `-o`, `--output` | Ausgabedatei (sonst stdout) |
-| `--title`, `--key` | Titel / Tonart setzen |
-| `--keep Wort1,Wort2` | Text-Modus: diese Wörter sind **keine** Akkorde |
-| `--chords Wort1,Wort2` | Text-Modus: diese Wörter enthalten **immer** einen Akkord |
+| `-o`, `--output` | Output file (default: stdout) |
+| `--title`, `--key` | Set the title/key |
+| `--keep Word1,Word2` | Text mode: these words are **not** chords |
+| `--chords Word1,Word2` | Text mode: these words **always** contain a chord |
 
-## Als .exe bauen (Windows)
+## Build as a Windows `.exe`
 
-Alle Dateien liegen in einem Ordner. Dann `build.bat` doppelklicken. Sie legt bei Bedarf eine `.venv` an, installiert die Pakete dort und baut mit PyInstaller. Ergebnis: `dist\SongSelect2ChordPro.exe` (mit Icon aus `icon.ico`).
+All project files must be in one folder. Then double-click `build.bat`. It creates a `.venv` if necessary, installs the packages inside it, and builds the application with PyInstaller. The result is `dist\SongSelect2ChordPro.exe`, using the icon from `icon.ico`.
 
-## Windows-Release erstellen
+## Create a Windows release
 
-Unter **Actions → Build Windows release → Run workflow** eine Semantic-Version eingeben, zum Beispiel `1.2.0` oder `1.2.0-beta.1`. Die Action baut die Windows-.exe und erstellt daraus ein ZIP-Paket samt SHA-256-Prüfsumme und GitHub-Release.
+Under **Actions → Build Windows release → Run workflow**, enter a semantic version, for example `1.2.0` or `1.2.0-beta.1`. The action builds the Windows executable and creates a ZIP package with an SHA-256 checksum and a GitHub release.
 
-Alternativ kann ein Tag wie `v1.2.0` gepusht werden. Die Action erstellt dann automatisch den passenden Release.
+Alternatively, push a tag such as `v1.2.0`. The action will then automatically create the corresponding release.
 
-## Projektstruktur
+## Project structure
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `songselect_gui.py` | Oberfläche (customtkinter) |
-| `songselect2chordpro.py` | Konverter, auch als Kommandozeilen-Tool |
-| `icon.ico` | App-Icon |
-| `build.bat` | Baut die exe mit der `.venv` |
-| `requirements.txt` | Abhängigkeiten |
+| `songselect_gui.py` | Graphical interface (customtkinter) |
+| `songselect2chordpro.py` | Converter and command-line tool |
+| `icon.ico` | Application icon |
+| `build.bat` | Builds the executable using `.venv` |
+| `requirements.txt` | Dependencies |
 
-## Hinweise und Grenzen
+## Notes and limitations
 
-- **Kein Bot, kein Scraping.** Das Tool umgeht keinen Schutz von SongSelect und holt keine Lieder automatisiert. Es verarbeitet nur, was du selbst im Browser öffnest und kopierst.
-- **Urheberrecht.** Liedtexte und Akkorde sind geschützt. Nutze die erzeugten Dateien nur im Rahmen deiner CCLI-Lizenz und der SongSelect-Nutzungsbedingungen, und lade sie nicht öffentlich hoch (die `.gitignore` hält `.cho`-Dateien aus dem Repo).
-- **Seitenaufbau.** Der HTML-Modus hängt an der aktuellen Struktur der SongSelect-Seite. Ändert CCLI sie, kann eine Anpassung nötig sein. Dann gerne ein Issue mit dem kopierten HTML eines Beispiels öffnen.
-- **Text-Modus.** Ohne Wörterbuch ist nicht jede Stelle eindeutig (`Beth` oder `B`+`eth`). Das Tool meldet unsichere Fälle.
-- Dieses Projekt steht in keiner Verbindung zu CCLI. „SongSelect" und „CCLI" sind Marken ihrer Inhaber.
+- **No bot or scraping.** The tool does not bypass SongSelect's protections or retrieve songs automatically. It only processes what you open and copy yourself in the browser.
+- **Copyright.** Song lyrics and chords are protected. Use the generated files only within the scope of your CCLI license and the SongSelect terms of use, and do not upload them publicly (the `.gitignore` excludes `.cho` files from the repository).
+- **Page structure.** HTML mode depends on the current structure of the SongSelect page. If CCLI changes that structure, an update may be required. In that case, please open an issue and include the copied HTML from an example.
+- **Text mode.** Without a dictionary, not every position can be identified unambiguously (`Beth` or `B` + `eth`). The tool reports uncertain cases.
+- This project is not affiliated with CCLI. “SongSelect” and “CCLI” are trademarks of their respective owners.
 
-## Lizenz
+## License
 
 [MIT](LICENSE)
