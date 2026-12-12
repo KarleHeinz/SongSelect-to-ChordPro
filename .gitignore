@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build-Ergebnisse
+build/
+dist/
+*.spec
+
+# Geschützte Liedinhalte nie einchecken
+*.cho
+*.chordpro
+*.crd
+*.chopro
+*.htm
+*.html
+songs/
+test-songs/
+
+# Editor / System
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
