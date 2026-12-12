@@ -39,13 +39,6 @@ jobs:
           }
 
           $tag = "v$version"
-          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            git fetch --tags
-            if ("${{ github.run_attempt }}" -eq "1" -and (git tag --list $tag)) {
-              throw "Tag '$tag' already exists."
-            }
-          }
-
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$version" >> $env:GITHUB_OUTPUT
 
@@ -71,7 +64,6 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ steps.version.outputs.version }}"
-          $tag = "${{ steps.version.outputs.tag }}"
           $name = "SongSelect2ChordPro-$version-windows"
           New-Item -ItemType Directory -Force -Path "release\$name" | Out-Null
           Copy-Item "dist\SongSelect2ChordPro.exe" "release\$name\"
