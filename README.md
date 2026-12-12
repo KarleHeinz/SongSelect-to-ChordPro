@@ -4,10 +4,6 @@ Wandelt Liedblätter aus [CCLI SongSelect](https://songselect.ccli.com) in saube
 
 Mit einer modernen Oberfläche (Hell/Dunkel), Live-Vorschau und „Speichern unter …". Auch als Kommandozeilen-Skript nutzbar und als einzelne `.exe` baubar.
 
-```
-O [E]come all ye [B]faithful [E/G#]joyful [A]and [E/B]trium - [B]phant
-```
-
 ## Funktionen
 
 - **Exakte Umwandlung:** Akkorde, Abschnitte (Verse, Chorus, Bridge, beliebige eigene Namen), Akkordzeilen (`| C#m B/D# | E |`) und Hinweise wie `(To Ch. 1a)` oder `(x2)`.
@@ -89,10 +85,8 @@ Alle Dateien liegen in einem Ordner. Dann `build.bat` doppelklicken. Sie legt be
 
 - **Kein Bot, kein Scraping.** Das Tool umgeht keinen Schutz von SongSelect und holt keine Lieder automatisiert. Es verarbeitet nur, was du selbst im Browser öffnest und kopierst.
 - **Urheberrecht.** Liedtexte und Akkorde sind geschützt. Nutze die erzeugten Dateien nur im Rahmen deiner CCLI-Lizenz und der SongSelect-Nutzungsbedingungen, und lade sie nicht öffentlich hoch (die `.gitignore` hält `.cho`-Dateien aus dem Repo).
-- **Offizieller Export.** Mit SongSelect Premium kannst du Lieder auch direkt als ChordPro oder PDF herunterladen. Dieses Tool ist für Fälle gedacht, in denen das nicht reicht, und für Text aus anderen Quellen.
 - **Seitenaufbau.** Der HTML-Modus hängt an der aktuellen Struktur der SongSelect-Seite. Ändert CCLI sie, kann eine Anpassung nötig sein. Dann gerne ein Issue mit dem kopierten HTML eines Beispiels öffnen.
 - **Text-Modus.** Ohne Wörterbuch ist nicht jede Stelle eindeutig (`Beth` oder `B`+`eth`). Das Tool meldet unsichere Fälle.
-- **Android.** Die App läuft nur auf dem Computer. Die `.cho`-Dateien lassen sich aufs Handy übertragen und dort in einer ChordPro-fähigen App öffnen.
 - Dieses Projekt steht in keiner Verbindung zu CCLI. „SongSelect" und „CCLI" sind Marken ihrer Inhaber.
 
 ## Lizenz
