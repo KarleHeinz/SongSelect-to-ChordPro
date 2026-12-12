@@ -41,7 +41,7 @@ jobs:
           $tag = "v$version"
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
             git fetch --tags
-            if (git tag --list $tag) {
+            if ("${{ github.run_attempt }}" -eq "1" -and (git tag --list $tag)) {
               throw "Tag '$tag' already exists."
             }
           }
@@ -81,8 +81,15 @@ jobs:
           $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
           Set-Content -Path "$name.zip.sha256" -Value "$hash  $name.zip`r`n"
 
+          $executable = "SongSelect2ChordPro-$version.exe"
+          Copy-Item "dist\SongSelect2ChordPro.exe" $executable
+          $exeHash = (Get-FileHash $executable -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path "$executable.sha256" -Value "$exeHash  $executable`r`n"
+
           "archive=$name.zip" >> $env:GITHUB_OUTPUT
           "checksum=$name.zip.sha256" >> $env:GITHUB_OUTPUT
+          "executable=$executable" >> $env:GITHUB_OUTPUT
+          "exe_checksum=$executable.sha256" >> $env:GITHUB_OUTPUT
 
       - name: Create GitHub release
         env:
@@ -93,7 +100,15 @@ jobs:
           $version = "${{ steps.version.outputs.version }}"
           $archive = "${{ steps.package.outputs.archive }}"
           $checksum = "${{ steps.package.outputs.checksum }}"
-          gh release create $tag $archive $checksum `
-            --target "${{ github.sha }}" `
-            --title "SongSelect2ChordPro $version" `
-            --generate-notes
+          $executable = "${{ steps.package.outputs.executable }}"
+          $exeChecksum = "${{ steps.package.outputs.exe_checksum }}"
+
+          $assets = @($archive, $checksum, $executable, $exeChecksum)
+          if (gh release view $tag *> $null) {
+            gh release upload $tag $assets --clobber
+          } else {
+            gh release create $tag $assets `
+              --target "${{ github.sha }}" `
+              --title "SongSelect2ChordPro $version" `
+              --generate-notes
+          }
