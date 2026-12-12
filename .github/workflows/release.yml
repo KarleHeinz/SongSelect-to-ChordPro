@@ -1,0 +1,99 @@
+name: Build Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (for example 1.2.3 or 1.2.3-beta.1)"
+        required: true
+        type: string
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine release version
+        id: version
+        shell: pwsh
+        run: |
+          $raw = "${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}"
+          $version = $raw.Trim()
+          if ($version.StartsWith("v")) {
+            $version = $version.Substring(1)
+          }
+
+          if ($version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$') {
+            throw "Invalid version '$raw'. Use semantic versioning, for example 1.2.3 or 1.2.3-beta.1."
+          }
+
+          $tag = "v$version"
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            git fetch --tags
+            if (git tag --list $tag) {
+              throw "Tag '$tag' already exists."
+            }
+          }
+
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Build executable
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name SongSelect2ChordPro `
+            --icon icon.ico `
+            --add-data "icon.ico;." `
+            --collect-all customtkinter `
+            songselect_gui.py
+
+      - name: Create release package
+        id: package
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $tag = "${{ steps.version.outputs.tag }}"
+          $name = "SongSelect2ChordPro-$version-windows"
+          New-Item -ItemType Directory -Force -Path "release\$name" | Out-Null
+          Copy-Item "dist\SongSelect2ChordPro.exe" "release\$name\"
+          Copy-Item "README.md", "LICENSE", "icon.ico" "release\$name\"
+          Compress-Archive -Path "release\$name" -DestinationPath "$name.zip"
+
+          $hash = (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path "$name.zip.sha256" -Value "$hash  $name.zip`r`n"
+
+          "archive=$name.zip" >> $env:GITHUB_OUTPUT
+          "checksum=$name.zip.sha256" >> $env:GITHUB_OUTPUT
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.version.outputs.tag }}"
+          $version = "${{ steps.version.outputs.version }}"
+          $archive = "${{ steps.package.outputs.archive }}"
+          $checksum = "${{ steps.package.outputs.checksum }}"
+          gh release create $tag $archive $checksum `
+            --target "${{ github.sha }}" `
+            --title "SongSelect2ChordPro $version" `
+            --generate-notes

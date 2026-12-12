@@ -71,6 +71,12 @@ python songselect2chordpro.py song.html -o song.cho --title "Titel" --key E
 
 Alle Dateien liegen in einem Ordner. Dann `build.bat` doppelklicken. Sie legt bei Bedarf eine `.venv` an, installiert die Pakete dort und baut mit PyInstaller. Ergebnis: `dist\SongSelect2ChordPro.exe` (mit Icon aus `icon.ico`).
 
+## Windows-Release erstellen
+
+Unter **Actions → Build Windows release → Run workflow** eine Semantic-Version eingeben, zum Beispiel `1.2.0` oder `1.2.0-beta.1`. Die Action baut die Windows-.exe und erstellt daraus ein ZIP-Paket samt SHA-256-Prüfsumme und GitHub-Release.
+
+Alternativ kann ein Tag wie `v1.2.0` gepusht werden. Die Action erstellt dann automatisch den passenden Release.
+
 ## Projektstruktur
 
 | Datei | Zweck |
